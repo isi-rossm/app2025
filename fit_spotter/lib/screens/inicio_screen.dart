@@ -55,7 +55,7 @@ class InicioScreen extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                   color: Colors.teal),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 18),
             Row(
               children: const [
                 Expanded(

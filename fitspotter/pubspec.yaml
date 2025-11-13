@@ -1,0 +1,52 @@
+name: fitspotter
+description: "A new Flutter project."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flex_color_scheme: ^8.3.0
+  google_fonts: ^6.3.1
+  firebase_core: ^3.0.0
+  cloud_firestore: ^5.6.12
+  google_sign_in: ^7.2.0
+  firebase_auth: ^5.7.0
+
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/clase_tenis.jpeg
+    - assets/images/futbol.jpeg
+    - assets/images/pilates.jpeg
+    - assets/images/tenis.jpeg
+    - assets/images/yoga.jpeg
+    - assets/images/boxing.jpg
+    - assets/images/zumba.jpg
+    - assets/images/crossfit.jpg
+    - assets/images/cancha_francisco.jpg
+    - assets/images/club_haus.jpg
+    - assets/images/club_atletico.jpg
+    - assets/images/perfil.jpg
+    - assets/images/logo.png
+    - assets/images/clases_pilates.jpg

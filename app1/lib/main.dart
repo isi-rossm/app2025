@@ -1,6 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
-void main() {
+import 'package:app1/screens/splashscreen.dart';
+import 'package:app1/screens/chats.dart';
+//import 'package:app1/screens/login.dart';
+import 'package:app1/theme/theme.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  try {
+    await Firebase.initializeApp(
+      options: const FirebaseOptions(
+        apiKey: "xxxxxxxxxxxxxxxxxxxxxxxxx",
+        authDomain: "xxxxxxxxxxxxxxxxxxxxxx",
+        databaseURL: "xxxxxxxxxxxxxxxxxxxxx",
+        projectId: "xxxxxxxxxxxxxxxxxxxxx",
+        storageBucket: "xxxxxxxxxxxxxxxxxxxxxxxxx",
+        messagingSenderId: "xxxxxxxxxxxxxxxxxxxxxx",
+        appId: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      ),
+    );
+  } on FirebaseException catch (e) {
+    // Si la app ya estaba inicializada, ignora el error
+    if (e.code != 'duplicate-app') rethrow;
+  }
+
   runApp(const MainApp());
 }
 
@@ -10,77 +37,41 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(
-          leading: const Icon(Icons.menu), // Ícono de menú
-          title: const Text('Diagramación'), // Título de la AppBar
-          actions: const [
-            Icon(Icons.more_vert), // Ícono de more_vert
-          ],
-        ),
-        body: ListView(
-          children: [
-            Container(
-              height: 57, // Altura de 57 píxeles
-              width: double.infinity, // Ocupa todo el ancho disponible
-              color: Colors.grey, // Color de fondo gris
-              child: const Center(child: Text('Hello World!')), // Texto dentro del primer Container
-            ),
-            const SizedBox(height: 12.0), // Espacio de 12 píxeles entre los containers
-            Container(
-              height: 148.0, // Altura de 148 píxeles
-              width: double.infinity, // Ocupa todo el ancho disponible
-              color: Colors.blue, // Color de fondo azul
-              child: const Center(child: Text('Segundo Container')), // Texto dentro del segundo Container
-            ),
-            const SizedBox(height: 12.0), // Espacio de 12 píxeles entre los containers
-            Container(
-              height: 148.0, // Altura de 148 píxeles
-              width: double.infinity, // Ocupa todo el ancho disponible
-              color: Colors.blue, // Color de fondo azul
-              child: const Center(child: Text('Tercer Container')), // Texto dentro del tercer Container
-            ),
-            const SizedBox(height: 12.0), // Espacio de 12 píxeles entre los containers
-            Container(
-              height: 148.0, // Altura de 148 píxeles
-              width: double.infinity, // Ocupa todo el ancho disponible
-              color: Colors.blue, // Color de fondo azul
-              child: const Center(child: Text('Cuarto Container')), // Texto dentro del cuarto Container
-            ),
-            const SizedBox(height: 12.0), // Espacio de 12 píxeles entre los containers
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.system,
+      home: const SplashScreen(),
+    );
+  }
+}
 
-            Container(
-              height: 148.0, // Altura de 148 píxeles
-              color: Colors.transparent, // Color de fondo transparente para la separación
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
 
-              child: Row(
+  void _signOut(BuildContext context) async {
+    await GoogleSignIn.instance.signOut();
+    await FirebaseAuth.instance.signOut();
 
-                children: [
+    //Navigator.pushReplacement(
+    //  context,
+    //  MaterialPageRoute(builder: (_) => const LoginScreen()),
+    //);
+  }
 
-                  Expanded(
-                    child: Container(
-                      color: Colors.orange, // Color de fondo naranja
-                    ),
-                  ),
-
-
-                  const SizedBox(width: 12.0), // Espacio de 12 píxeles entre los containers
-                  
-                  Expanded(
-                    child: Container(
-                      color: Colors.orange, // Color de fondo naranja
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-
-
-
-          ],
-        ),
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Inicio'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () => _signOut(context),
+          ),
+        ],
       ),
+      body: const ChatsScreen(),
     );
   }
 }

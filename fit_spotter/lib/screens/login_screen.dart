@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'main_nav_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -13,12 +15,57 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
   bool _obscureText = true;
   bool _rememberMe = false;
+  bool _loading = false;
 
-  void _login() {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (_) => const MainNavScreen()),
-    );
+  Future<User?> _signInWithGoogle() async {
+    try {
+      setState(() => _loading = true);
+
+      final googleSignIn = GoogleSignIn.instance;
+      await googleSignIn.initialize();
+
+      final GoogleSignInAccount googleUser = await googleSignIn.authenticate();
+      if (googleUser == null) return null;
+
+      final GoogleSignInClientAuthorization authClient =
+          await googleUser.authorizationClient.authorizeScopes(['email', 'profile']);
+      if (authClient == null) return null;
+
+      final String? idToken = authClient.idToken;
+      final String accessToken = authClient.accessToken;
+
+      if (idToken == null) {
+        // No se pudo obtener idToken => error
+        return null;
+      }
+
+      final credential = GoogleAuthProvider.credential(
+        idToken: idToken,
+        accessToken: accessToken,
+      );
+
+      final userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
+      return userCredential.user;
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error al iniciar sesión: $e')),
+        );
+      }
+      return null;
+    } finally {
+      setState(() => _loading = false);
+    }
+  }
+
+  void _loginWithGoogle() async {
+    final user = await _signInWithGoogle();
+    if (user != null && mounted) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const MainNavScreen()),
+      );
+    }
   }
 
   @override
@@ -46,7 +93,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   style: TextStyle(color: Colors.black54),
                 ),
                 const SizedBox(height: 32),
-
                 const Text('Correo'),
                 const SizedBox(height: 8),
                 TextField(
@@ -64,7 +110,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-
                 TextField(
                   controller: _passwordController,
                   obscureText: _obscureText,
@@ -80,21 +125,16 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscureText
-                            ? Icons.visibility_off
-                            : Icons.visibility,
+                        _obscureText ? Icons.visibility_off : Icons.visibility,
                         color: Colors.grey,
                       ),
                       onPressed: () {
-                        setState(() {
-                          _obscureText = !_obscureText;
-                        });
+                        setState(() => _obscureText = !_obscureText);
                       },
                     ),
                   ),
                 ),
                 const SizedBox(height: 10),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -103,9 +143,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         Checkbox(
                           value: _rememberMe,
                           onChanged: (value) {
-                            setState(() {
-                              _rememberMe = value!;
-                            });
+                            setState(() => _rememberMe = value!);
                           },
                         ),
                         const Text('Recordarme'),
@@ -120,30 +158,31 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ],
                 ),
-
                 const SizedBox(height: 20),
-
                 Center(
                   child: ElevatedButton(
-                    onPressed: _login,
+                    onPressed: _loading ? null : _loginWithGoogle,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.lightBlue,
                       elevation: 5,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(25),
                       ),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 80, vertical: 14),
+                      padding: const EdgeInsets.symmetric(horizontal: 80, vertical: 14),
                     ),
-                    child: const Text(
-                      'Ingresar',
-                      style: TextStyle(fontSize: 16),
-                    ),
+                    child: _loading
+                        ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                          )
+                        : const Text(
+                            'Ingresar con Google',
+                            style: TextStyle(fontSize: 16),
+                          ),
                   ),
                 ),
-
                 const SizedBox(height: 24),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -162,36 +201,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ],
                 ),
-
-                const SizedBox(height: 30),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    socialButton(icon: Icons.g_mobiledata),
-                    const SizedBox(width: 20),
-                    socialButton(icon: Icons.apple),
-                  ],
-                ),
-
                 const SizedBox(height: 40),
               ],
             ),
           ),
         ),
       ),
-    );
-  }
-
-  Widget socialButton({required IconData icon}) {
-    return Container(
-      height: 50,
-      width: 50,
-      decoration: const BoxDecoration(
-        color: Colors.black,
-        shape: BoxShape.circle,
-      ),
-      child: Icon(icon, color: Colors.white),
     );
   }
 }
