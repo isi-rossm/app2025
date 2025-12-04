@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:fitspotter/theme/theme.dart';
 
 class PilatesDetailScreen extends StatefulWidget {
   const PilatesDetailScreen({super.key});
@@ -22,7 +23,7 @@ class _PilatesDetailScreenState extends State<PilatesDetailScreen> {
   @override
   void initState() {
     super.initState();
-    _checkIfFavorited(); // Verificamos si ya existe favorito con horario inicial
+    _checkIfFavorited();
   }
 
   Future<void> _checkIfFavorited() async {
@@ -69,7 +70,7 @@ class _PilatesDetailScreenState extends State<PilatesDetailScreen> {
                         selectedHorario = horario;
                       });
                       Navigator.pop(context);
-                      _checkIfFavorited(); // Verificamos si este nuevo horario ya está en favoritos
+                      _checkIfFavorited();
                     },
                   )),
             ],
@@ -95,7 +96,6 @@ class _PilatesDetailScreenState extends State<PilatesDetailScreen> {
         .where('lugar', isEqualTo: location)
         .where('horario', isEqualTo: selectedHorario)
         .get();
-
     for (var doc in query.docs) {
       await doc.reference.delete();
     }
@@ -105,7 +105,6 @@ class _PilatesDetailScreenState extends State<PilatesDetailScreen> {
     setState(() {
       isFavorited = !isFavorited;
     });
-
     if (isFavorited) {
       await _addToFavorites();
     } else {
@@ -115,6 +114,8 @@ class _PilatesDetailScreenState extends State<PilatesDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final customColors = Theme.of(context).extension<CustomColors>()!;
+
     return Scaffold(
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
@@ -148,12 +149,12 @@ class _PilatesDetailScreenState extends State<PilatesDetailScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Pilates',
+              Text(
+                className,
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
-                  color: Colors.blue,
+                  color: customColors.verdosos,
                 ),
               ),
               IconButton(
@@ -214,7 +215,6 @@ class _PilatesDetailScreenState extends State<PilatesDetailScreen> {
           ),
           const SizedBox(height: 24),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 '🕒 $selectedHorario',
@@ -223,6 +223,7 @@ class _PilatesDetailScreenState extends State<PilatesDetailScreen> {
                   fontWeight: FontWeight.w500,
                 ),
               ),
+              const Spacer(),
               TextButton(
                 onPressed: _showHorariosBottomSheet,
                 child: const Text(
@@ -239,7 +240,7 @@ class _PilatesDetailScreenState extends State<PilatesDetailScreen> {
           Center(
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue[800],
+                backgroundColor: customColors.celeste, // color celeste del theme
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(30),
                 ),
@@ -248,7 +249,7 @@ class _PilatesDetailScreenState extends State<PilatesDetailScreen> {
                 elevation: 4,
               ),
               onPressed: () {
-
+                // Acción para reservar clase
               },
               child: const Text(
                 'Reservar clase',

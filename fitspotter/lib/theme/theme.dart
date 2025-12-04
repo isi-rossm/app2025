@@ -7,14 +7,28 @@ import 'package:google_fonts/google_fonts.dart';
 class CustomColors extends ThemeExtension<CustomColors> {
   const CustomColors({
     required this.celeste,
+    required this.verdosos,
+    required this.celestebaby,
+    required this.celpotente,
   });
 
   final Color? celeste;
+  final Color? verdosos;
+  final Color? celestebaby;
+  final Color? celpotente;
 
   @override
-  CustomColors copyWith({Color? celeste}) {
+  CustomColors copyWith({
+    Color? celeste,
+    Color? verdosos,
+    Color? celestebaby,
+    Color? celpotente,
+  }) {
     return CustomColors(
       celeste: celeste ?? this.celeste,
+      verdosos: verdosos ?? this.verdosos,
+      celestebaby: celestebaby ?? this.celestebaby,
+      celpotente: celpotente ?? this.celpotente,
     );
   }
 
@@ -23,12 +37,14 @@ class CustomColors extends ThemeExtension<CustomColors> {
     if (other is! CustomColors) return this;
     return CustomColors(
       celeste: Color.lerp(celeste, other.celeste, t),
+      verdosos: Color.lerp(verdosos, other.verdosos, t),
+      celestebaby: Color.lerp(celestebaby, other.celestebaby, t),
+      celpotente: Color.lerp(celpotente, other.celpotente, t),
     );
   }
 }
 
 class AppTheme {
-  // Tema claro
   static ThemeData lightTheme = FlexThemeData.light(
     scheme: FlexScheme.blueM3,
     subThemesData: const FlexSubThemesData(
@@ -44,15 +60,17 @@ class AppTheme {
     visualDensity: FlexColorScheme.comfortablePlatformDensity,
     useMaterial3: true,
     cupertinoOverrideTheme: const CupertinoThemeData(applyThemeToAll: true),
-    fontFamily: GoogleFonts.notoSans().fontFamily,
+    fontFamily: GoogleFonts.prompt().fontFamily,
     extensions: const <ThemeExtension<dynamic>>[
       CustomColors(
-        celeste: Color(0xFFb9e9fa),
+        celeste: Color(0xFF2979FF),
+        verdosos: Color(0xFF0077A6),
+        celestebaby: Color(0xFFB9E9FA),
+        celpotente: Color(0xFF40C4FF),
       ),
     ],
   );
 
-  // Tema oscuro
   static ThemeData darkTheme = FlexThemeData.dark(
     scheme: FlexScheme.blueM3,
     subThemesData: const FlexSubThemesData(
@@ -69,12 +87,14 @@ class AppTheme {
     visualDensity: FlexColorScheme.comfortablePlatformDensity,
     useMaterial3: true,
     cupertinoOverrideTheme: const CupertinoThemeData(applyThemeToAll: true),
-    fontFamily: GoogleFonts.notoSans().fontFamily,
+    fontFamily: GoogleFonts.prompt().fontFamily,
     extensions: const <ThemeExtension<dynamic>>[
       CustomColors(
-        celeste: Color(0xFFb9e9fa),
+        celeste: Color(0xFF2979FF),
+        verdosos: Color(0xFF0077A6),
+        celestebaby: Color(0xFFB9E9FA),
+        celpotente: Color(0xFF40C4FF),
       ),
     ],
   );
 }
-

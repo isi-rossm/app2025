@@ -9,6 +9,7 @@ import 'package:fitspotter/screens/login_screen.dart';
 //import 'package:fitspotter/screens/main_nav_screen.dart'; // Importa MainNavScreen
 import 'package:fitspotter/theme/theme.dart'; // Importa el tema
 //import 'package:fitspotter/main.dart';  // Para HomeScreen
+import 'package:fitspotter/screens/productos_screen.dart';  // Para HomeScreen
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
@@ -77,7 +78,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-    //  body: const ProductsScreen(),
+      body: const ProductsScreen(),
       
     );
   }

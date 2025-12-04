@@ -45,7 +45,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Theme.of(context).extension<CustomColors>()!.celeste,
+      backgroundColor: Theme.of(context).extension<CustomColors>()!.celestebaby,
       //backgroundColor: const Color(0xFFb9e9fa), //#b9e9fa (celeste del logo)
       body: Center(
         child: AnimatedOpacity(

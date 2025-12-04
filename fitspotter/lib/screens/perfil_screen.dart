@@ -1,21 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:fitspotter/theme/theme.dart';
 
 class PerfilScreen extends StatelessWidget {
   const PerfilScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final customColors = Theme.of(context).extension<CustomColors>()!;
+
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
-        backgroundColor: Colors.blue,
+        backgroundColor: customColors.celeste!,
         elevation: 0,
         title: const Text(
           'Perfil',
           style: TextStyle(color: Colors.white),
         ),
-        centerTitle: true,
-        iconTheme: const IconThemeData(color: Colors.black),
+        centerTitle: false,
+        iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
@@ -35,7 +38,7 @@ class PerfilScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(5),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color:  Colors.lightBlue,
+                      color: customColors.celpotente!,
                       border: Border.all(color: Colors.white, width: 2),
                     ),
                     child: const Icon(
